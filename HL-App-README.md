@@ -17,10 +17,10 @@ WIZASG(Azure Sphere Guardian) 2 port ethernet module Application
 >* [Setup Azure Sphere using CLI](https://github.com/Wiznet-OpenHardware/AzureSphereDev#setup-azure-sphere)
 
 
->어플리케이션을 빌드하고 실행하기 위해서 유저 환경에 맞춘 설정이 필요합니다.
+어플리케이션을 빌드하고 실행하기 위해서 유저 환경에 맞춘 설정이 필요합니다.
 
 
-어플리케이션은 다음의 동작들을 수행합니다.
+HL App은 다음의 동작들을 수행합니다.
 * 네트워크(Ethernet 0,1 and WiFi) 초기화
 * Azure DPS를 통해 IoT Hub 또는 IoT Central로 인증 및 연결
 * RT Core와 메일박스를 통한 inter-core 통신
