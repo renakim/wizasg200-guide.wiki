@@ -302,8 +302,21 @@ Application manifest에 app 실행에 필요한 리소스 정보를 입력해야
 #### Build and run
 
 * 상단 메뉴 아래의 `시작 항목 선택`에서 **GDB Debugger (HLCore)**를 선택합니다.
-* 메뉴 - 빌드 - 모두 빌드를 클릭하여 빌드합니다.
-* <kbd>**F5**</kbd>키를 누르거나, 선택된 **GDB Debugger (HLCore)** 버튼을 클릭하여 디버그를 시작합니다.
+
+![](https://github.com/renakim/wizasg200-guide/blob/master/images/asg200-hlapp-select_item.png)
+
+* 메뉴 - 빌드 - 모두 빌드를 클릭하여 프로젝트를 빌드합니다.
+  * 또는 단축키 <kbd>**Ctrl**</kbd>+<kbd>**Shift**</kbd>+<kbd>**b**</kbd>를 입력합니다.
+
+![](https://github.com/renakim/wizasg200-guide/blob/master/images/asg200-hlapp-build.png)
+
+
+* 선택된 **GDB Debugger (HLCore)** 버튼을 클릭하여 디버그를 시작합니다.
+  * 또는 단축키 <kbd>**F5**</kbd>를 입력합니다.
+
+![](https://github.com/renakim/wizasg200-guide/blob/master/images/asg200-hlapp-start.png)
+
+
   * 어플리케이션 빌드
   * 이미지 패키지 생성
   * 디바이스에 이미지 패키지 배포 및 시작
