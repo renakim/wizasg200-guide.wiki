@@ -296,7 +296,7 @@ Application manifest에 app 실행에 필요한 리소스 정보를 입력해야
 또는,
 * 파일 -> 열기 -> CMake -> 프로젝트 폴더 내 CMakeLists.txt 파일 선택 
 
-![](https://github.com/renakim/wizasg200-guide/blob/master/images/asg200-hlapp-config.png)
+![](https://github.com/renakim/wizasg200-guide/blob/master/images/asg200-hlapp-open.png)
 
 
 #### Build and run
