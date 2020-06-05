@@ -7,6 +7,7 @@
   - [테넌트 설정](#테넌트-설정)
   - [디바이스 클레임](#디바이스-클레임)
   - [디바이스 설정](#디바이스-설정)
+  - [이더넷 사용 설정 (Public ethernet)](#이더넷-사용-설정-public-ethernet)
 - [7. 어플리케이션 실행](#7-어플리케이션-실행)
   - [Real-time App: W5500 SPI BareMetal](#real-time-app-w5500-spi-baremetal)
   - [High-level App: AzureIoT](#high-level-app-azureiot)
@@ -128,9 +129,6 @@ Role을 부여받지 않았고 기존 **테넌트가 없는 경우**, 생성합�
 - 테넌트를 새로 만들지 않고 기존 테넌트를 사용하고자 할 경우, 테넌트 관리자(Administrator)에게 권한을 요청합니다.
 
 
-
-
-
 ## 디바이스 클레임
 
 ><Important> 올바른 Azure Sphere 테넌트가 선택되었는지 확인합니다.디바이스는 한 번만 클레임할 수 있으며 한번 클레임되면 디바이스를 다른 테넌트로 이동할 수 없습니다.
@@ -168,6 +166,38 @@ Role을 부여받지 않았고 기존 **테넌트가 없는 경우**, 생성합�
   - `azsphere device enable-development`
 - RT App을 디버깅 하려면 `--enablertcoredebugging` (또는 `-r`) 옵션을 추가로 입력합니다.
   - `azsphere device enable-development --enablertcoredebugging`
+
+
+## 이더넷 사용 설정 (Public ethernet)
+
+>참조: [Azure Sphere에서 이더넷에 연결](https://docs.microsoft.com/ko-kr/azure-sphere/network/connect-ethernet)
+
+* 이더넷 인터페이스를 사용하려면 애플리케이션 이미지 외에 보드 구성 이미지(board configuration image)가 필요합니다.
+* 보드 구성 이미지는 Azure Sphere OS에 대한 이더넷 지원을 추가하기 위해 Azure Sphere Security Service에 필요한 정보를 포함하고 있습니다.
+
+- Preset 설정으로부터 보드 구성 이미지 패키지 생성
+  
+  `azsphere image-package pack-board-config --preset lan-enc28j60-isu0-int5 --output enc28j60-isu0-int5.imagepackage`
+
+- 이미지 패키지 로드
+  
+  `azsphere device sideload deploy --imagepackage enc28j60-isu0-int5.imagepackage`
+
+- lan-enc28j60 패키지 로드 확인
+  
+  `azsphere device image list-installed`
+   ```
+   Installed images:
+   --> lan-enc28j60-is
+      --> Image type:   Board configuration
+      --> Component ID: 40617f6c-2bcc-4335-bdd8-e24a8fde61a8
+      --> Image ID:     ba11ad7d-7315-4f0c-a8bf-1bcc567bf465
+   --> gdbserver
+      --> Image type:   Application
+      --> Component ID: 8548b129-b16f-4f84-8dbe-d2c847862e78
+      --> Image ID:     2eac78bb-c68c-4aa3-9849-9c82d65d9406
+   ```
+
 
 
 # 7. 어플리케이션 실행
@@ -255,37 +285,6 @@ Application manifest에 app 실행에 필요한 리소스 정보를 입력해야
 * CmdArgs: Azure device provisioning service(DPS)의 Scope ID를 입력합니다.
 * AllowedConnections: Azure IoT Hub의 endpoint URL을 추가 입력합니다.
   * Global access link 값은 유지합니다. (global.azure-devices.provisioning.net)
-
-
-### 이더넷 사용 설정 (Public ethernet)
-
->참조: [Azure Sphere에서 이더넷에 연결](https://docs.microsoft.com/ko-kr/azure-sphere/network/connect-ethernet)
-
-* 이더넷 인터페이스를 사용하려면 애플리케이션 이미지 외에 보드 구성 이미지(board configuration image)가 필요합니다.
-* 보드 구성 이미지는 Azure Sphere OS에 대한 이더넷 지원을 추가하기 위해 Azure Sphere Security Service에 필요한 정보를 포함하고 있습니다.
-
-- Preset 설정으로부터 보드 구성 이미지 패키지 생성
-  
-  `azsphere image-package pack-board-config --preset lan-enc28j60-isu0-int5 --output enc28j60-isu0-int5.imagepackage`
-
-- 이미지 패키지 로드
-  
-  `azsphere device sideload deploy --imagepackage enc28j60-isu0-int5.imagepackage`
-
-- lan-enc28j60 패키지 로드 확인
-  
-  `azsphere device image list-installed`
-   ```
-   Installed images:
-   --> lan-enc28j60-is
-      --> Image type:   Board configuration
-      --> Component ID: 40617f6c-2bcc-4335-bdd8-e24a8fde61a8
-      --> Image ID:     ba11ad7d-7315-4f0c-a8bf-1bcc567bf465
-   --> gdbserver
-      --> Image type:   Application
-      --> Component ID: 8548b129-b16f-4f84-8dbe-d2c847862e78
-      --> Image ID:     2eac78bb-c68c-4aa3-9849-9c82d65d9406
-   ```
 
 
 ### Run with Visual Studio
